@@ -1,0 +1,65 @@
+create table cliente (
+codigo serial primary key,
+nome varchar(50),
+login varchar(50) unique,
+senha char(32),
+cidade varchar(50), 
+bairro varchar(50), 
+rua varchar(50), 
+numero varchar(5),
+datacadastro timestamp default current_timestamp);
+
+create table departamento(
+codigo serial primary key,
+nome varchar(50));
+
+create table produto (
+codigo serial primary key,
+descricao varchar(50),
+preco float,
+qtde int check(qtde >=0),
+imagem varchar(100),
+coddep int not null references departamento(codigo) on update cascade);
+
+create table venda(
+codigo serial primary key,
+total float default 0,
+datav timestamp default current_timestamp,
+codcli int not null references cliente(codigo) on update cascade);
+
+create table item (
+codigo serial primary key,
+qtde int check(qtde>0),
+precounit float,
+codproduto int not null references produto(codigo) on update cascade,
+codvenda int not null references venda(codigo) on update cascade);
+
+
+
+
+INSERT INTO departamento (nome) VALUES
+('Eletrônicos'),
+('Roupas'),
+('Alimentos');
+
+INSERT INTO produto (descricao, preco, qtde, imagem, coddep) VALUES
+('Notebook Dell Inspiron', 3899.90, 10, 'fig1.jpg', 1),
+('Mouse Gamer RGB', 129.90, 25, 'fig2.jpg', 1),
+('Teclado Mecânico', 249.90, 15, 'fig3.jpg', 1),
+('Monitor 24 Polegadas', 899.90, 8, 'fig4.jpg', 1),
+('Headset Bluetooth', 199.90, 20, 'fig5.jpg', 1),
+('Smartphone Samsung', 2499.90, 12, 'fig6.jpg', 1),
+
+('Camiseta Básica', 49.90, 50, 'fig7.jpg', 2),
+('Calça Jeans Masculina', 119.90, 30, 'fig8.jpg', 2),
+('Vestido Floral', 159.90, 18, 'fig9.jpg', 2),
+('Jaqueta de Couro', 299.90, 10, 'fig10.jpg', 2),
+('Tênis Esportivo', 249.90, 22, 'fig11.jpg', 2),
+('Boné Aba Reta', 59.90, 40, 'fig12.jpg', 2),
+
+('Arroz 5Kg', 29.90, 60, 'fig13.jpg', 3),
+('Feijão Carioca 1Kg', 8.90, 80, 'fig14.jpg', 3),
+('Macarrão Espaguete', 6.50, 100, 'fig15.jpg', 3),
+('Café Torrado 500g', 18.90, 45, 'fig16.jpg', 3),
+('Chocolate ao Leite', 7.99, 70, 'fig17.jpg', 3),
+('Refrigerante Cola 2L', 9.90, 55, 'fig18.jpg', 3);

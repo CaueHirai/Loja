@@ -1,0 +1,50 @@
+.topo{
+    display: flex; 
+    justify-content: space-between;
+}
+input[type="submit"]{
+    background-color: #4169E1;
+    color: white;
+    border: 1px solid black;
+    border-radius: 10%;
+    padding: 5px;
+}
+tr{
+    margin: 20px;
+    display: flex; 
+    justify-content: space-between;
+}
+table{
+    margin: auto;
+    border-spacing: 20px;
+}
+td{
+    text-align: center;
+    padding: 20px;
+}
+
+.departamento{
+    font-size: 24px;
+}
+
+a{
+    text-align: center;
+}
+a:link{
+    color: black;
+}
+
+a:visited{
+    color: black;
+}
+
+a:hover{
+    color: red;
+}
+
+h2{
+    text-align: center;
+}
+h1{
+    text-align: center;
+}
